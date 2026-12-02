@@ -314,6 +314,21 @@ _Otros_
 Registro cronológico para validar que lo planeado se implementó y dónde quedó.
 Una entrada por bloque de trabajo. Más reciente arriba.
 
+### 2026-12-02: Escritorio, títulos y bloques más compactos (rama `Chrystian/desktop-scale`) ✅
+
+- Solo [desktop.js](src/site/homepage/desktop.js); el teléfono no cambia. El hero y "Let's find your people." quedan igual.
+- Títulos de sección a un solo tamaño, 72px: How Hirably works (84), How much does it cost? (88), Why Mexico? (88),
+  Every hire is verified. (92), Ask away. (92). Meet the cities. 60 → 50. Título de la página Calculator 64 → 54.
+- Calculadora: controles 64 → 56px de alto, tarjetas de precio 362 → 272px, número grande 200 → 132px (mes y año
+  110 → 80), barra de ahorro 76 → 64px, márgenes entre bloques más cortos. Botón Start Hiring igual.
+- Every hire is verified: puntos 24 → 22px, foto 404 → 364px, las cuatro revisiones 437 → 396px (iconos 82 → 70,
+  nombres 32 → 28). Probado abriendo cada revisión: los tres puntos caben sin cortarse.
+- Alto de las secciones ajustado a lo que se quitó, así el espacio entre secciones no cambia: `nxH` −11,
+  `n3H` 1190/1140 → 1010/960, `n4H` 1880 → 1855, `n5H` 1782 → 1647.
+- Resultado en una pantalla de 1280×647 (ventana de Chrome en laptop): título, controles, tarjetas y barra de ahorro
+  de la calculadora caben juntos; en Verified, título, puntos, foto y las cuatro revisiones caben juntos.
+- Versión del script de escritorio en [src/site/index.html](src/site/index.html): `?v=b668b5cac4`.
+
 ### 2026-11-12: Why Mexico, el segundo reloj según la zona del visitante (rama `Chrystian/new-site`) ✅
 
 - Base: `d3ecab3` (relojes de 24 horas) fusionado en la rama.
