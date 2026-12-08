@@ -47,6 +47,12 @@ Requisitos: Node 20+ y `pnpm` (`npm i -g pnpm`). No hay tests automatizados (ver
 > - El shell de Angular ahora sale como `app.html` (`angular.json` → `index.output`); `vercel.json` reescribe
 >   todo lo demás a `/app.html`. La ruta `''` de Angular solo redirige (carga real) a `/`.
 > - Los componentes de la home vieja (`pages/home`, `components/*`) siguen en el código pero ya no se muestran.
+> - **Rediseño "Quieter" (2026-12):** las páginas estáticas tienen URL propia. `src/site/about/`, `hirably-hub/` y
+>   `mexico-calculator/` (un `index.html` cada una) cargan los mismos scripts de la home y abren esa vista;
+>   `src/site/founders/`, `leaders/` y `hr-teams/` cargan `src/site/pages/*.js`. Vercel sirve el `index.html` de la
+>   carpeta antes de la reescritura a `/app.html`. También generados desde los diseños de Chrystian (no se editan a mano).
+> - Por eso `scripts/og-pages.mjs` ya no escribe `/mexico-calculator` (pisaría la página nueva) y la página Angular
+>   de la calculadora queda en el código sin mostrarse.
 
 ```
 src/
@@ -313,6 +319,28 @@ _Otros_
 
 Registro cronológico para validar que lo planeado se implementó y dónde quedó.
 Una entrada por bloque de trabajo. Más reciente arriba.
+
+### 2026-12-08: Rediseño "Quieter", páginas con URL propia y páginas por audiencia (rama `Chrystian/quiet-redesign`) 🔄
+
+- Fuente: los diseños nuevos de Chrystian (handoff "Quieter": `home-desktop`, `home-phone`, `for-founders`,
+  `for-leaders`, `for-hr`). Se siguió el mismo método de siempre: el diseño aprobado se genera a `src/site/`, sin rehacer
+  el sitio en otro framework.
+- [src/site/homepage/](src/site/homepage/): escritorio y teléfono nuevos (`desktop.js`, `phone.js`, `img/` con nombres
+  nuevos, así el caché viejo no interfiere).
+- URLs propias: `/about`, `/hirably-hub` y `/mexico-calculator` abren esa vista de la home; al navegar dentro de la home la
+  barra de direcciones cambia y el botón atrás funciona. `/#about` y `/#hub` (los usa Book a call) redirigen a las URLs
+  nuevas; `/#how`, `/#cost`, `/#why` y `/#faq` bajan a esa parte.
+- Páginas nuevas: `/founders`, `/leaders`, `/hr-teams` (escritorio escalado desde 1600px; por debajo de 1000px, un
+  diseño de teléfono propio porque el handoff no trae uno).
+- Teléfono: Start Hiring a pantalla completa y Contact como hoja inferior, con los textos del escritorio.
+- Formularios: Start Hiring sigue mandando a Formspree (`_form_type: start-hiring`) + `generate_lead`; correos personales
+  rechazados ("Please use your work email."). Book a call sigue en `/contact/book-a-call`.
+- [scripts/og-pages.mjs](scripts/og-pages.mjs): sin páginas (ver sección 3). [src/sitemap.xml](src/sitemap.xml): las 5 URLs nuevas.
+- Probado en local (Playwright, servidor que imita Vercel): 1600, 1440, 1280, 1024, 768, 390 y 360px sin scroll
+  horizontal ni errores de consola; rutas, atrás, anclas y formularios.
+- Pendiente de Chrystian: ciudad por defecto (Monterrey, del diseño), fotos con licencia (oficina y Chichén Itzá son
+  de prueba), corchetes de la página HR ([12] PTO, [7] feriados, [X] aviso), destino de Careers, diseño de teléfono de
+  las páginas de audiencia.
 
 ### 2026-12-02: Escritorio, títulos y bloques más compactos (rama `Chrystian/desktop-scale`) ✅
 

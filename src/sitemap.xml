@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://hirablystaffing.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://hirablystaffing.com/founders</loc><priority>0.8</priority></url>
+  <url><loc>https://hirablystaffing.com/leaders</loc><priority>0.8</priority></url>
+  <url><loc>https://hirablystaffing.com/hr-teams</loc><priority>0.8</priority></url>
+  <url><loc>https://hirablystaffing.com/about</loc><priority>0.6</priority></url>
+  <url><loc>https://hirablystaffing.com/hirably-hub</loc><priority>0.6</priority></url>
   <url><loc>https://hirablystaffing.com/roles/technology</loc><priority>0.8</priority></url>
   <url><loc>https://hirablystaffing.com/roles/finance</loc><priority>0.8</priority></url>
   <url><loc>https://hirablystaffing.com/roles/sales</loc><priority>0.8</priority></url>
