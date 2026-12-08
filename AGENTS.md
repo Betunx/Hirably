@@ -338,8 +338,10 @@ Una entrada por bloque de trabajo. Más reciente arriba.
 - [scripts/og-pages.mjs](scripts/og-pages.mjs): sin páginas (ver sección 3). [src/sitemap.xml](src/sitemap.xml): las 5 URLs nuevas.
 - Probado en local (Playwright, servidor que imita Vercel): 1600, 1440, 1280, 1024, 768, 390 y 360px sin scroll
   horizontal ni errores de consola; rutas, atrás, anclas y formularios.
+- Página HR, FAQ: 12 días pagados el primer año, 7 feriados de EE. UU. y 30 días de aviso (mes a mes), según Chrystian.
+  Cambiado a mano en `pages/hr-teams.js`: hay que pasarlo también al diseño para que no se pierda al regenerar.
 - Pendiente de Chrystian: ciudad por defecto (Monterrey, del diseño), fotos con licencia (oficina y Chichén Itzá son
-  de prueba), corchetes de la página HR ([12] PTO, [7] feriados, [X] aviso), destino de Careers, diseño de teléfono de
+  de prueba), destino de Careers, diseño de teléfono de
   las páginas de audiencia.
 
 ### 2026-12-02: Escritorio, títulos y bloques más compactos (rama `Chrystian/desktop-scale`) ✅
