@@ -61,7 +61,7 @@
     }, true);
     // The desktop or the phone layout, by screen width. Crossing the line (turning a tablet, resizing a window) loads the other one.
     var phone = function () { return (document.documentElement.clientWidth || window.innerWidth) < 1000; }, mode = phone();
-    var s = document.createElement('script'); s.src = mode ? '/pages/founders.js?v=afc4a01658' : '/pages/founders.js?v=afc4a01658'; document.body.appendChild(s);
+    var s = document.createElement('script'); s.src = mode ? '/pages/founders.js?v=26a9694ce4' : '/pages/founders.js?v=26a9694ce4'; document.body.appendChild(s);
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (phone() !== mode) window.location.reload(); }, 250); });
   })();
   </script>
