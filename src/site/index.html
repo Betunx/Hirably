@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <title>Hirably | Hire in Mexico.</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="We find, hire and pay your team in Mexico, on your hours. Starting at $11/hr, up to 70% savings. Shortlist in 3-5 days.">
+  <meta name="description" content="We find, employ, pay and equip your team in Mexico, on your hours. Starting at $11/hr, up to 70% less than a US hire. Shortlist in 3-5 days.">
   <meta name="robots" content="index, follow">
   <meta name="theme-color" content="#FCFAF6">
   <link rel="canonical" href="https://hirablystaffing.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hirablystaffing.com/">
   <meta property="og:title" content="Hirably | Hire in Mexico.">
-  <meta property="og:description" content="We find, hire and pay your team in Mexico, on your hours. Starting at $11/hr, up to 70% savings. Shortlist in 3-5 days.">
+  <meta property="og:description" content="We find, employ, pay and equip your team in Mexico, on your hours. Starting at $11/hr, up to 70% less than a US hire. Shortlist in 3-5 days.">
   <meta property="og:image" content="https://hirablystaffing.com/assets/logos/H-logo.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Hirably | Hire in Mexico.">
-  <meta name="twitter:description" content="We find, hire and pay your team in Mexico, on your hours. Starting at $11/hr, up to 70% savings. Shortlist in 3-5 days.">
+  <meta name="twitter:description" content="We find, employ, pay and equip your team in Mexico, on your hours. Starting at $11/hr, up to 70% less than a US hire. Shortlist in 3-5 days.">
   <meta name="twitter:image" content="https://hirablystaffing.com/assets/logos/H-logo.png">
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" type="image/svg+xml" href="/assets/logos/hirably-icon.svg">
@@ -33,10 +33,13 @@
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-57R63H9H" height="0" width="0" style="display:none;visibility:hidden"></iframe>
-    <div class="nojs"><h1>Hire in Mexico. We do the rest.</h1><p>We find, hire and pay your team in Mexico, on your hours.</p><p><a href="/contact/book-a-call">Book a call</a></p></div></noscript>
+    <div class="nojs"><h1>Hire in Mexico. We do the rest.</h1><p>We find, employ, pay and equip your team in Mexico, on your hours.</p><p><a href="/contact/book-a-call">Book a call</a></p></div></noscript>
   <div id="hs"></div>
   <script>
   (function () {
+    // Old links to the home's About and Hub (/#about, /#hub, still used by the Book a call page) now open their own pages.
+    var moved = { '#about': '/about', '#hub': '/hirably-hub' }[window.location.hash];
+    if (window.location.pathname === '/' && moved) { window.location.replace(moved + window.location.search); return; }
     // The site's analytics events (same names and shapes as src/app/services/analytics.service.ts) and its lead form.
     var dl = window.dataLayer = window.dataLayer || [];
     var path = function () { return window.location.pathname; };
@@ -52,18 +55,13 @@
     document.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a') : null; if (!a) return;
       var h = a.getAttribute('href') || '';
-      if (a.hasAttribute('data-cta')) dl.push({ event: 'cta_click', cta: { text: a.getAttribute('data-cta'), type: 'homepage' }, page: { path: path() } });
+      if (a.hasAttribute('data-cta')) dl.push({ event: 'cta_click', cta: { text: a.getAttribute('data-cta'), type: 'home' }, page: { path: path() } });
       else if (h.indexOf('tel:') === 0) dl.push({ event: 'contact_click', contact: { method: 'phone' }, page: { path: path() } });
       else if (h.indexOf('mailto:') === 0) dl.push({ event: 'contact_click', contact: { method: 'email' }, page: { path: path() } });
     }, true);
-    // One of the two pages, by screen width. Crossing the line (turning a tablet, resizing a window) loads the other one.
+    // The desktop or the phone layout, by screen width. Crossing the line (turning a tablet, resizing a window) loads the other one.
     var phone = function () { return (document.documentElement.clientWidth || window.innerWidth) < 1000; }, mode = phone();
-    var s = document.createElement('script'); s.src = mode ? '/homepage/phone.js?v=1c3f72102b' : '/homepage/desktop.js?v=b668b5cac4';
-    // Links from other pages (e.g. the Book a call top bar) arrive as /#how, /#cost, /#hub, /#about: once the page
-    // is drawn, open that section the same way its own menu link does.
-    var want = /^#(how|cost|hub|about)$/.test(window.location.hash) ? window.location.hash : '';
-    if (want) s.onload = function () { var n = 0; (function go() { var a = document.querySelector('a[href="' + want + '"]'); if (a) a.click(); else if (n++ < 40) setTimeout(go, 100); })(); };
-    document.body.appendChild(s);
+    var s = document.createElement('script'); s.src = mode ? '/homepage/phone.js?v=8d0b4b515e' : '/homepage/desktop.js?v=8d0b4b515e'; document.body.appendChild(s);
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(function () { if (phone() !== mode) window.location.reload(); }, 250); });
   })();
   </script>

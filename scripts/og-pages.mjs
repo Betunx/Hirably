@@ -15,15 +15,9 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = join(ROOT, 'dist/hirably/browser');
 const SITE = 'https://hirablystaffing.com';
 
-const PAGES = [
-  {
-    path: 'mexico-calculator',
-    source: 'src/app/pages/mexico-calculator/mexico-calculator-page.component.ts',
-    title: 'What will a hire in Mexico actually cost? | Hirably',
-    description: 'Pick a role and see your all-inclusive rate next to a US hire, in seconds.',
-    image: `${SITE}/assets/img/og-mexico-calculator.png`,
-  },
-];
+// /mexico-calculator left this list in the 2026-12 redesign: it is now a static page in src/site/mexico-calculator/
+// (the home's calculator view, with its own tags), and writing it here would overwrite that page.
+const PAGES = [];
 
 const escapeAttr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const escapeText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
