@@ -320,6 +320,19 @@ _Otros_
 Registro cronológico para validar que lo planeado se implementó y dónde quedó.
 Una entrada por bloque de trabajo. Más reciente arriba.
 
+### 2026-12-10: Escritorio sin agrandar en pantallas grandes (rama `Chrystian/desktop-scale-cap`) 🔄
+
+- Pedido de Chrystian: en su monitor de 27" (2560 px) el sitio se veía demasiado grande; eligió la opción "25% más chico".
+- [src/site/homepage/desktop.js](src/site/homepage/desktop.js): la escala del diseño de 1600 px ya no pasa de 1.15
+  (`Math.min(w / 1600, 1.15)`); en pantallas grandes la página queda centrada con más aire a los lados. En pantallas de
+  hasta ~1840 px no cambia nada. `nw` usa `Math.floor` para no dejar 1 px de scroll horizontal.
+- [src/site/pages/](src/site/pages/) (founders, leaders, hr-teams): el mismo tope de 1.15, la página centrada y la barra de
+  menú de borde a borde (variable `--gx`), así el logo y Book a call quedan en el mismo lugar que en la home.
+- Panel de preguntas (FAQ) de la home: ahora queda por encima de la barra de menú fija (antes le tapaba la fila de arriba).
+- Versiones `?v=` de los scripts actualizadas en todos los `index.html`.
+- Probado en local a 2560, 1920, 1600, 1440, 1366, 1280, 1024 y 390 px: sin scroll horizontal ni errores de consola;
+  menú, FAQ, Start Hiring y Contact revisados a 2560.
+
 ### 2026-12-08: Rediseño "Quieter", páginas con URL propia y páginas por audiencia (rama `Chrystian/quiet-redesign`) 🔄
 
 - Fuente: los diseños nuevos de Chrystian (handoff "Quieter": `home-desktop`, `home-phone`, `for-founders`,
