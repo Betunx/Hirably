@@ -17,7 +17,18 @@ const SITE = 'https://hirablystaffing.com';
 
 // /mexico-calculator left this list in the 2026-12 redesign: it is now a static page in src/site/mexico-calculator/
 // (the home's calculator view, with its own tags), and writing it here would overwrite that page.
-const PAGES = [];
+// `checks` lists the values that must also appear in `source` (default: title, description and image). Book a call
+// sets only its title in code, so only the title is checked; the description and preview image live here.
+const PAGES = [
+  {
+    path: 'contact/book-a-call',
+    source: 'src/app/pages/contact-form/contact-form.component.ts',
+    title: 'Book a call | Hirably',
+    description: 'Book a free 30-minute call with Hirably. Your exact rate is locked in before you interview anyone. Starting at $11/hr, zero recruitment fees.',
+    image: `${SITE}/og/hirably-home.jpg`,
+    checks: ['title'],
+  },
+];
 
 const escapeAttr = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const escapeText = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -34,7 +45,7 @@ const index = readFileSync(join(DIST, 'app.html'), 'utf8');
 
 for (const page of PAGES) {
   const source = readFileSync(join(ROOT, page.source), 'utf8');
-  for (const value of [page.title, page.description, page.image]) {
+  for (const value of (page.checks || ['title', 'description', 'image']).map(key => page[key])) {
     if (!source.includes(value)) throw new Error(`og-pages: "${value}" is not in ${page.source}; keep the two in sync`);
   }
 
