@@ -320,6 +320,38 @@ _Otros_
 Registro cronológico para validar que lo planeado se implementó y dónde quedó.
 Una entrada por bloque de trabajo. Más reciente arriba.
 
+### 2026-12-13: Arreglos de la auditoría del sitio (rama `Chrystian/site-fixes`) 🔄
+
+- **Careers oculto:** se quitó el enlace del footer (Company) en home, About y Hub, escritorio y teléfono, y `/careers` salió
+  del [sitemap](src/sitemap.xml). La página sigue existiendo con el diseño viejo; se vuelve a enlazar cuando Omar la tenga
+  lista (o se rediseña).
+- **Google y vistas previas leen cada página:** cada `index.html` de [src/site/](src/site/) trae dentro de `#hs` un resumen
+  en texto de su página (`<div class="pre">`: H1, H2, textos, preguntas del FAQ y un menú de enlaces). Va oculto a la vista
+  (`clip-path`) y el script de la página lo reemplaza al cargar, así que nadie lo ve dos veces. Sin JavaScript se muestra
+  como texto simple (estilo en el `<noscript>`). Se sacó de la página ya dibujada (con Playwright, fuera del repo); si
+  cambian los textos de una página, hay que actualizar su resumen a mano.
+- **Un solo H1 por página:** en la home el H1 es "Hire in Mexico. We do the rest."; el título de la calculadora solo existe
+  en `/mexico-calculator` (`sc-if calcOn` en [desktop.js](src/site/homepage/desktop.js)). Con About o Hub abiertos, la home
+  de abajo queda `visibility:hidden` (regla `.hcc:has(>.abhost>.abovl)>.flow`, con 0.3 s de retraso para el fundido).
+- **Títulos viejos:** el shell de Angular ([src/index.html](src/index.html), sale como `app.html`) ya dice
+  "Hirably | Hire in Mexico." con la descripción nueva. [scripts/og-pages.mjs](scripts/og-pages.mjs) escribe
+  `/contact/book-a-call/index.html` con "Book a call | Hirably" y sus tags (campo `checks`: solo el título se compara con
+  el componente).
+- **Hero:** la foto que sale se desvanece por completo antes de que entre la siguiente (escritorio 0.7 s + 0.7 s, teléfono
+  0.6 s + 0.6 s).
+- **Logos de clientes:** degradado más largo en los bordes de la tira (escritorio y teléfono), sin logos cortados a la vista.
+- **Vista previa al compartir:** banners de 1200x630 en [src/site/og/](src/site/og/) (titular, logo y una imagen de la
+  página), uno por página; Book a call usa el de la home. Como las imágenes llevan caché de un año, un banner nuevo va con
+  otro nombre de archivo.
+- **Imágenes:** todo [homepage/img](src/site/homepage/img/) pasó a WebP y al tamaño que se usa (2x del tamaño más grande en
+  pantalla): retratos 782x1012, equipo 460x460, logos de 40 a 75 px de alto. De 3.8 MB a 1.8 MB. Se borraron los JPG/PNG.
+- **Bug arreglado:** la foto de Book a call apuntaba a `verify-interview.jpg`, borrada en el rediseño; ahora usa
+  `photos-video-interview.webp` (la misma foto).
+- **Cierre de la home:** la línea "Starting at $11/hr. Month to month. Zero recruitment fees." bajo el último Book a call,
+  escritorio y teléfono.
+- Versiones `?v=` actualizadas. Probado en local a 2560, 1440, 1280 y 390 px: un H1 visible por página, sin enlaces a Careers,
+  sin scroll horizontal, sin imágenes rotas ni errores de consola; build de producción y lint en verde.
+
 ### 2026-12-10: Escritorio sin agrandar en pantallas grandes (rama `Chrystian/desktop-scale-cap`) 🔄
 
 - Pedido de Chrystian: en su monitor de 27" (2560 px) el sitio se veía demasiado grande; eligió la opción "25% más chico".
